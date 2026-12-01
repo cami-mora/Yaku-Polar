@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern,graphicx,geometry,xcolor,booktabs,longtable,array,amsmath,tikz,fancyhdr,hyperref}
+\geometry{margin=25mm}
+\definecolor{polar}{HTML}{24463F}
+\hypersetup{colorlinks=true,linkcolor=polar,urlcolor=polar,pdftitle={Yaku Polar - GDD}}
+\pagestyle{fancy}\fancyhf{}\lhead{YAKU POLAR}\rhead{GDD / 1.1.0}\cfoot{\thepage}\setlength{\headheight}{15pt}
+\emergencystretch=2em
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\dialogo}[2]{\textbf{#1:} «#2»\par}
+\newcommand{\criterio}[1]{\textbf{Criterio de aceptación.} #1}
+\begin{document}
+\begin{titlepage}\pagecolor{polar}\color{white}\centering\vspace*{25mm}
+{\large UNIVERSIDAD TECNOLÓGICA DE PEREIRA\par Ingeniería de Sistemas\par}
+\vfill
+\begin{tikzpicture}[scale=1.3]
+\fill[white] (-.85,1.05) circle (.43);\fill[white] (.85,1.05) circle (.43);\fill[white] (0,0) ellipse (1.35 and 1.2);\fill[polar] (-.45,.25) ellipse (.12 and .17);\fill[polar] (.45,.25) ellipse (.12 and .17);\fill[polar] (0,-.35) ellipse (.24 and .15);\draw[polar,line width=1.4pt] (0,-.35)--(0,-.65) (-.3,-.73) .. controls (0,-.55) .. (.3,-.73);
+\end{tikzpicture}\par\vspace{12mm}
+{\Huge\bfseries YAKU POLAR\par}\vspace{4mm}{\Large Game Design Document\par}\vspace{10mm}{\itshape Hay cosas de ti que nunca han cambiado.\par}\vfill
+Videojuego de suspense y acertijos\par Versión definitiva 1.1.0\par Camila Mora Pineda\par Noviembre de 2026
+\end{titlepage}\nopagecolor\color{black}
+\tableofcontents
+\chapter{Información general}
+\begin{longtable}{p{.32\textwidth}p{.6\textwidth}}
+\toprule Campo & Especificación\\\midrule
+Título & Yaku Polar\\ Género & Suspense psicológico, aventura y acertijos\\ Perspectiva & Exploración lateral 2D\\ Plataforma & PC\\ Tecnología & Python y Pygame\\ Modalidad & Un jugador\\ Idioma & Español\\ Estructura & Tres pisos, nueve acertijos, dos finales narrativos\\ Duración & Variable según exploración; cuenta regresiva de 15 minutos tras el acertijo 3\\ Público & 13 años en adelante, propuesta no equivalente a clasificación oficial\\\bottomrule
+\end{longtable}
+El proyecto integra narrativa ambiental, razonamiento lógico y programación gráfica. El jugador controla a Mila, quien debe rescatar a su perrita Cereza de una instalación de investigación. La amenaza surge del entorno y de decisiones irreversibles, no del combate.
+\chapter{Concepto del videojuego}
+\section{Premisa y objetivos}
+Mila despierta en una instalación industrial desconocida. Descubre que Cereza ha sido secuestrada y que su captor conoce detalles de su pasado. Para encontrarla debe superar mecanismos de seguridad, reconstruir evidencias y tomar decisiones bajo presión. El objetivo principal es rescatarla antes de que concluya el protocolo de contención. Los objetivos secundarios son descubrir información sobre el proyecto, identificar al responsable, encontrar objetos opcionales y administrar el tiempo.
+\section{Pilares y ciclo de juego}
+Exploración y observación; lógica; tensión progresiva; vínculo emocional; consecuencias. El ciclo consiste en explorar, encontrar pistas, interpretar su significado, resolver un mecanismo y desbloquear el siguiente acceso. El primer piso genera curiosidad; el segundo introduce urgencia y una elección irreversible; el tercero culmina con una falsa victoria y una decisión definitiva. No existen enemigos convencionales ni combate.
+\chapter{Historia}
+\section{Antecedentes}
+Mila y el joven que adopta el alias Yaku Polar fueron compañeros de escuela y amigos cercanos. Existía una atracción no confesada. Tras reencontrarse y compartir momentos románticos, volvieron a separarse. Mila recuerda estos hechos; no padece amnesia. Las circunstancias exactas de la separación y el nombre real de Yaku permanecen sin definir. La máscara recuerda a Polar, de Escandalosos, personaje favorito de Mila.
+Yaku secuestra a Cereza para forzar un reencuentro con Mila. Su conducta es dañina y no queda justificada por su motivación afectiva. Cereza es una perrita ordinaria, sin propiedades especiales. El propósito científico exacto del proyecto y las circunstancias del traslado de Mila no se revelan.
+\section{Estructura narrativa}
+Acto I: despertar, símbolos, inscripciones y fotografías; descubrimiento de la ubicación de Cereza y activación del protocolo. Acto II: contención, elección de archivos o herramientas y grabaciones que sugieren que el captor conoce a Mila. Acto III: controles, encuentro con Cereza tras el cristal, sincronización y circuito. La identidad se confirma únicamente en Sacrificio si se reveló el mensaje oculto de las notas personales. La huida deja abierta la posibilidad de regresar.
+\chapter{Personajes}
+\section{Mila}
+Joven ingeniera de sistemas, inteligente y lógica, de piel morena clara, cabello castaño y apariencia atractiva. Viste camisa negra corta de manga larga, pantalón cargo verde oliva y botas negras, sin guantes. Su vestimenta es casual y funcional. Su motivación es rescatar a Cereza; su conocimiento técnico explica su capacidad para interpretar mecanismos. «Niña» era un apodo empleado por su grupo de amigos escolares, no exclusivamente por Yaku.
+\section{Cereza}
+Perrita maltipoo blanca, pequeña, de pelaje abundante. No es controlable ni tiene poderes. Su vínculo con Mila constituye el centro emocional de la aventura. Mila la llama cariñosamente «pulguita». Sus reacciones incluyen acercarse, ladrar y mover la cola.
+\section{Yaku Polar}
+Alias de un joven científico e ingeniero de sistemas, de piel blanca, cabello negro, atractivo y con habilidades destacadas en química e informática. El alias también designa su proyecto. Lleva una máscara sencilla de oso polar, blanca y redondeada, con orejas pequeñas, ojos negros ovalados, nariz negra y boca pequeña ligeramente curvada hacia abajo. Su expresión es seria, fría e inexpresiva, sin sonrisa ni rasgos monstruosos. Su rostro descubierto y nombre real no se muestran. Aparece en grabaciones, mensajes y monitores. No interviene en el mecanismo de decisión final.
+\clearpage
+\section{Recursos visuales}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/profile_mila.png}\par\small Ficha de Mila.\end{center}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/profile_cereza.png}\par\small Ficha de Cereza.\end{center}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/profile_yaku.png}\par\small Ficha de Yaku Polar.\end{center}
+
+\chapter{Mecánicas}
+\section{Movimiento y controles}
+Movimiento horizontal, sin saltos, combate, vidas, barra de salud ni resistencia. Estados: reposo, caminata, carrera, interacción y cinemática. Velocidades implementadas: 180 y 300 píxeles por segundo. Cámara con seguimiento y límites del escenario.
+\begin{longtable}{p{.3\textwidth}p{.62\textwidth}}\toprule Control & Acción\\\midrule A/D o flechas & Desplazamiento\\ Shift & Carrera\\ E & Interacción cercana\\ Tab & Inventario\\ T & Registro de pistas\\ Espacio & Avanzar diálogo o sincronizar\\ Ratón izquierdo & Seleccionar y manipular\\ Esc & Cerrar interfaz o pausar\\\bottomrule\end{longtable}
+La interacción depende de distancia y muestra una indicación discreta de E. No se resaltan permanentemente los secretos. Las interfaces modales impiden el desplazamiento incompatible.
+\section{Inventario y pistas}
+Sin límite de capacidad ni peso. Solo aparecen objetos obtenidos. El elixir no se consume; su uso sobre marcas válidas revela inscripciones en aproximadamente dos segundos y no tiene efecto sobre superficies incorrectas. El módulo y la batería se sustituyen por el calibrador ensamblado. El calibrador se conecta automáticamente a la terminal del acertijo 8; el collar permanece como objeto narrativo. La llave electrónica se usa para sincronizar. El registro conserva fotografías, documentos e inscripciones descubiertos, sin contador de secretos ni espacios vacíos reveladores.
+\section{Tiempo, derrota y recuperación}
+Cuenta regresiva inicial de 15 minutos para los pisos 2 y 3, activada al concluir el acertijo 3. Continúa durante exploración, acertijos, inventario, lectura, pistas y decisión final. Se pausa durante diálogos obligatorios, menú de pausa, cinemáticas y escena opcional del collar. Se detiene al confirmar el final. Las configuraciones peligrosas de los acertijos 4 y 7 aceleran temporalmente el ascenso del elixir; el ritmo se duplica mientras V1 y V2 están abiertas antes de resolver el desvío, o durante ocho segundos tras confirmar energía máxima y presión alta. Cada error de validación aumenta el ritmo base un 5\%, hasta un máximo del 50\%, incluso si se cometió antes de activar el reloj. El líquido ambiental es distinto del frasco del inventario.
+Agotar el tiempo implica derrota, no un tercer final. Hay puntos de control en memoria al entrar a los pisos 2 y 3 (el primero se reinicia) que restauran inventario, pistas, tiempo, decisiones y mecanismos. El menú de derrota permite reintentar desde el punto de control, reiniciar o volver al menú.
+\section{Acertijos, diálogos y puntuación}
+Nueve acertijos con intentos ilimitados, validación y retroalimentación. Los diálogos obligatorios bloquean el movimiento; los comentarios breves de exploración no. Diálogos escritos con avance mediante Espacio y acompañamiento musical, sin doblaje.
+La puntuación se muestra después de los créditos: 100 por acertijo, 50 por secreto opcional y 1 por segundo restante. No hay bonificación por elegir un final. Los nueve acertijos aportan 900 puntos. Se registran fecha, final, puntos, tiempo restante y cantidad de secretos en JSON. Los dos descubrimientos puntuables son el collar y el mensaje oculto; solo uno es accesible por partida.
+\chapter{Diseño de niveles}
+\section{Piso 1 — La cámara de inicio}
+Ambiente industrial, tres salidas inicialmente bloqueadas, mesa de laboratorio, terminal y estación de vigilancia. No hay temporizador al inicio. Las coordenadas se definen en niveles/piso1.py; el mundo tiene 3840 píxeles de ancho.
+\subsection{Acertijo 1: terminal de símbolos}
+El tablero visible desde el inicio contiene $1987+36=?$. Cuatro inscripciones independientes establecen 2=círculo, 0=cuadrado, 2=triángulo y 3=rombo. El resultado es 2023, año de graduación de Mila y Yaku, significado que no se revela todavía. La terminal tiene cuatro posiciones y exige usar cada símbolo exactamente una vez. Acepta círculo, cuadrado, triángulo, rombo; o triángulo, cuadrado, círculo, rombo. No exige haber inspeccionado previamente todas las marcas. Los intentos son ilimitados; los errores incrementan el ritmo del futuro temporizador.
+\subsection{Acertijo 2: inscripciones ocultas}
+Mila recoge un frasco de elixir oscuro de la mesa. Dos marcas sutiles en el suelo indican superficies tratables. Puede revelar las inscripciones en cualquier orden. La primera es narrativa y la segunda orienta el acertijo de fotografías.
+\dialogo{Inscripción A}{Sabía que vendrías por ella. Hay cosas de ti que nunca han cambiado}
+\dialogo{Inscripción B}{Los relojes dejaron de coincidir. Sigue el recorrido, no las horas}
+El texto aparece progresivamente, permanece visible y se registra. El elixir no se agota. Revelar una inscripción no abre artificialmente una puerta.
+\subsection{Acertijo 3: fotografías de vigilancia}
+Cuatro fotografías desordenadas muestran la captura de Cereza en la entrada, su traslado por el corredor, el ascensor de carga y su confinamiento en el piso 3. Las horas no son fiables. El jugador ordena por evidencias visuales. La solución recupera el registro restringido y activa automáticamente el protocolo de contención: alarma, luces rojas, ascenso del elixir, temporizador y acceso al piso 2.
+\dialogo{Mila}{Cereza está en el tercer piso... Tengo que llegar hasta ella}
+\dialogo{Mila}{Todavía queda un poco de este elixir... Será mejor guardarlo. Podría servirme más adelante}
+\section{Piso 2 — La sala de decisiones}
+\subsection{Acertijo 4: válvulas}
+Tres válvulas distribuidas por la sala controlan tuberías visibles y flujo animado: V1 entrada, V2 conducto superior peligroso, V3 depósito de seguridad. La solución es V1 abierta, V2 cerrada, V3 abierta. Solo la apertura simultánea de V1 y V2 acelera el ascenso; las demás configuraciones incorrectas no añaden penalización. El desvío correcto reduce presión sin detener el temporizador. Estado inicial: cerrada, abierta, cerrada.
+\begin{center}\begin{tikzpicture}[thick,scale=.9]\draw[->] (0,0)--(2,0)--(4,0)--(4,1.5)--(7,1.5);\draw[->] (4,0)--(4,-1.5)--(7,-1.5);\foreach \x/\y/\n in {2/0/V1,5.5/1.5/V2,5.5/-1.5/V3}{\filldraw[fill=white] (\x,\y) circle (.27);\node[above] at (\x,\y+.25){\n};}\node[left] at (0,0){Entrada};\node[right] at (7,1.5){Superior};\node[right] at (7,-1.5){Depósito};\end{tikzpicture}\end{center}
+\dialogo{Sistema}{Desvío de emergencia completado. Presión del conducto superior reducida}
+\subsection{Acertijo 5: herramientas o archivos}
+La energía de emergencia solo permite abrir un compartimento. El panel advierte que la elección es irreversible. Ambas rutas permiten acceder al piso 3 y a ambos finales. El tiempo continúa.
+\subsubsection{Ruta de herramientas}
+Recoger el módulo calibrador del armario metálico y la batería del cajón de componentes. Combinar ambos en el banco de trabajo. El dispositivo ensamblado facilita el acertijo 8, no el 6.
+En un cajón secundario bajo el banco se encuentra opcionalmente el collar de Cereza. No aporta ventaja mecánica. La música disminuye durante el diálogo.
+\dialogo{Mila}{El collar de Cereza...}
+\dialogo{Mila}{Aguanta un poco más, pulguita. Voy a encontrarte}
+\subsubsection{Ruta de archivos}
+Tres documentos distribuidos en la habitación. Encontrar cualquiera permite avanzar. No existe contador visible. El registro operativo está en el escritorio principal:
+\begin{quote}PROYECTO YAKU POLAR\\Clasificación: restringida.\\Cámara de aislamiento 03: operativa.\\El acceso a los niveles superiores permanecerá condicionado a la sincronización de los registros de seguridad.\\El protocolo deberá mantenerse activo hasta completar el procedimiento.\end{quote}
+En una carpeta entre libros se encuentra la fotografía de graduación: «2023 — El final de una etapa». No muestra claramente a Yaku.
+\dialogo{Mila}{¿Mi graduación...? ¿Qué hace esta fotografía aquí?}
+En el cajón inferior del archivador se encuentran anotaciones personales:
+\begin{quote}Ha pasado demasiado tiempo. A veces me pregunto si todavía recuerda aquellas conversaciones, las promesas que nunca hicimos y todo lo que dejamos pendiente.
+
+Quizá, cuando volvamos a encontrarnos, pueda explicarle aquello que nunca fui capaz de decirle.\end{quote}
+El papel presenta marcas sutiles. Con el documento abierto, Tab permite acceder al inventario y aplicar el elixir; el mensaje aparece progresivamente durante dos segundos y se conserva en el registro de pistas.
+\dialogo{Mensaje}{Lo descubriste... Siempre tan inteligente, niña. Sabía que encontrarías la manera. Esta vez no dejaré que todo termine sin haberte dicho la verdad}
+\dialogo{Mila}{¿Niña...? Hace años que nadie me llama así}
+Al cerrar el documento revelado, Mila expresa su sospecha. El descubrimiento habilita el diálogo de reconocimiento en Sacrificio. El elixir permanece y la búsqueda opcional solo cuesta tiempo.
+\subsection{Acertijo 6: sincronización de monitores}
+Tres monitores CRT muestran registros desincronizados. Cámara 01: corredor, luz blanca cambia a roja. Cámara 02: sala de control, Yaku acciona un interruptor. Cámara 03: acceso restringido, indicador rojo y comienzo del bloqueo. El jugador avanza o retrocede independientemente los fotogramas y valida la coincidencia causal. Nueve fotogramas por cámara, objetivos 6, 3, 8 e inicio 1, 7, 3 (índices desde uno). No se necesitan vídeos completos: fondos estáticos con elementos variables. Intentos ilimitados, con incremento general del ritmo por error. La inscripción B sirve de pista.
+\dialogo{Yaku}{No necesitamos buscar a otro candidato. Sé exactamente cómo reaccionará}
+\dialogo{Mila}{¿Otro candidato...? ¿De qué está hablando?}
+Se desbloquea el tercer piso.
+\section{Piso 3 — La cámara final}
+\subsection{Acertijo 7: sistemas interconectados}
+Terminal central controla remotamente energía del piso 1, presión del piso 2 y bloqueo del piso 3. No requiere regresar. Energía: apagada, emergencia, máxima. Presión: baja, estable, alta. Bloqueo: activo, mantenimiento, deshabilitado. Solución: emergencia, estable, mantenimiento. Confirmar máxima energía y alta presión acelera temporalmente el elixir. Los intentos son ilimitados.
+\dialogo{Panel}{El suministro principal no soportará otra sobrecarga}
+\dialogo{Regulador}{La presión debe mantenerse dentro de los límites operativos}
+\dialogo{Inscripción revelada con elixir}{El mantenimiento permite acceder donde la fuerza no puede}
+La solución abre el compartimento de la llave, no libera a Cereza.
+\dialogo{Yaku, grabación}{Has llegado más lejos de lo que esperaba. Aunque, conociéndote, debí imaginarlo}
+\subsection{Acertijo 8: sincronización electrónica}
+Mila recoge la llave electrónica y la introduce en la terminal. Ve a Cereza detrás del cristal; la perrita se acerca y ladra.
+\dialogo{Mila}{¡Cereza! ¡Estoy aquí!}
+\dialogo{Mila}{Tranquila, pulguita. Ya casi estamos fuera}
+Un marcador oscila horizontalmente; Espacio confirma cuando está dentro del intervalo verde. Sin calibrador: intervalo del 5\%, velocidad de fase 1,5 por segundo y tres aciertos consecutivos, cambiando la posición del intervalo tras cada acierto. Con calibrador: intervalo del 25\%, velocidad de fase 0,85 por segundo y un acierto. El dispositivo se conecta automáticamente al entrar a la sincronización y permanece conectado tras fallos.
+\dialogo{Mila}{Con esto debería ser mucho más fácil}
+El fallo reinicia los aciertos, no expulsa la llave; reintentos ilimitados, tiempo activo, con incremento general del ritmo por error.
+\dialogo{Sistema}{Llave de seguridad sincronizada. Sistema de evacuación habilitado}
+No se revela aún la limitación energética.
+\subsection{Acertijo 9: la última esperanza}
+Tablero de nueve piezas en matriz 3 por 3. Cada clic gira una pieza 90 grados en sentido horario. Se exige conectar la entrada con ambas salidas mediante las nueve piezas y puertos recíprocos. El flujo eléctrico se anima. Direcciones N=0, E=1, S=2, O=3. Configuración resuelta por filas: (2,3), (1,2), (1,3), (0,2), (0,2), (1,2), (0,1), (0,1,3), (0,3). Entrada a la izquierda de pieza 1, Cereza a la derecha de pieza 3, Mila a la derecha de pieza 6.
+\begin{center}\begin{tikzpicture}[scale=1.2]\foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\draw[gray] (\x,\y) rectangle ++(1,1);}}\draw[polar,line width=2pt] (-.7,2.5)--(.5,2.5)--(.5,.5)--(1.5,.5)--(1.5,2.5)--(3.7,2.5);\draw[polar,line width=2pt] (1.5,.5)--(2.5,.5)--(2.5,1.5)--(3.7,1.5);\foreach \i in {1,...,9}{\pgfmathtruncatemacro{\xx}{mod(\i-1,3)}\pgfmathtruncatemacro{\yy}{2-floor((\i-1)/3)}\node[anchor=north west,gray] at (\xx,\yy+1){\tiny\i};}\node[left] at (-.7,2.5){Entrada};\node[right] at (3.7,2.5){Cereza};\node[right] at (3.7,1.5){Mila};\end{tikzpicture}\end{center}
+Ruta común 1--4--7--8; rama Cereza 8--5--2--3; rama humana 8--9--6. Validación BFS. Tras resolver, ambos indicadores se iluminan y suena una falsa victoria.
+\dialogo{Mila}{¡Lo conseguí, pulguita! Nos vamos a casa}
+Cereza ladra y mueve la cola. Aparece «RESERVA ENERGÉTICA CRÍTICA»: solo hay energía para una ruta; activar una bloquea irreversiblemente la otra.
+\dialogo{Mila}{No... No puede ser}
+\dialogo{Mila}{Tiene que haber otra manera}
+Si posee el collar, Mila lo sostiene en silencio mirando a Cereza y lo guarda. Opciones: HUIDA (Mila escapa) y SACRIFICIO (Cereza escapa). Doble confirmación. El tiempo continúa durante la elección y se detiene al confirmar. Yaku no interviene.
+\clearpage
+\section{Recursos visuales}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/piso1.jpg}\par\small Escenario del piso 1.\end{center}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/piso2.jpg}\par\small Escenario del piso 2.\end{center}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/piso3.jpg}\par\small Escenario del piso 3.\end{center}
+
+\chapter{Finales}
+\section{El sacrificio}
+Cereza escapa visiblemente al exterior por el conducto. Mila permanece encerrada; no se muestra su muerte. Si obtuvo el collar, lo observa antes de liberar a Cereza y lo conserva como recuerdo. Solo aquí se produce una conversación directa con Yaku. El diálogo siguiente corresponde a la ruta Archivos con el mensaje oculto revelado.
+\dialogo{Mila}{¿Yaku...? ¿Acaso eres tú P-?}
+\dialogo{Yaku}{Pensé que tardarías un poco más en descubrirlo}
+\dialogo{Mila}{Todo este tiempo... ¿eras tú?}
+\dialogo{Yaku}{No sabía si llegarías a reconocerme}
+\dialogo{Mila}{¿Por eso la máscara? ¿Por eso el oso polar?}
+\dialogo{Yaku}{Recordaba que era tu favorito}
+\dialogo{Mila}{También recordabas cuánto quiero a Cereza}
+\dialogo{Yaku}{Sabía que vendrías por ella}
+\dialogo{Mila}{Entonces sabías lo que me estabas haciendo}
+Yaku guarda silencio.
+\dialogo{Mila}{¿Todo esto...? ¿Por qué lo hiciste?}
+\dialogo{Yaku}{Quería encontrarte otra vez}
+\dialogo{Mila}{Podrías haberme buscado}
+\dialogo{Yaku}{Hay cosas que todavía no entiendes}
+\dialogo{Mila}{Entonces explícamelas}
+La conexión se corta. Plano final: Yaku inmóvil, de espaldas, frente a una puerta de seguridad cerrada en otra zona restringida, distinta de la puerta que encierra a Mila. No se revela qué hay detrás ni qué planea. Fundido y créditos.
+\subsection{Variante sin reconocimiento}
+Si se eligió Herramientas o no se reveló el mensaje oculto en Archivos, Mila no identifica al responsable. La conversación se convierte en una confrontación:
+\dialogo{Mila}{¿Quién eres? ¿Por qué has hecho todo esto?}
+\dialogo{Yaku}{Sabía que vendrías por ella.}
+\dialogo{Mila}{¿Secuestraste a Cereza solo para traerme hasta aquí?}
+\dialogo{Yaku}{¿De verdad no sospechas quién soy?}
+\dialogo{Mila}{No. Y después de todo lo que has hecho, no esperes que quiera conocerte.}
+\dialogo{Yaku}{Pensé que recordarías algo de mí.}
+\dialogo{Mila}{¿Recordarte? ¿Acaso nos conocemos?}
+\dialogo{Yaku}{Más de lo que imaginas.}
+\dialogo{Mila}{Entonces quítate esa máscara y dame la cara.}
+\dialogo{Yaku}{Todavía no es el momento.}
+\dialogo{Mila}{No sé quién eres, pero haré todo lo que esté a mi alcance para descubrirlo.}
+\dialogo{Yaku}{Sigues siendo la misma de siempre.}
+\dialogo{Mila}{¡No vuelvas a acercarte a Cereza!}
+La conexión se corta y se conserva el plano de Yaku frente a la puerta cerrada.
+\section{La huida}
+Mila atraviesa el corredor de evacuación y llega al exterior nocturno. El mensaje de estado indica «CÁMARA 03 — CEREZA: señal vital detectada. Evacuación pendiente». Cereza está viva en ese momento, no se garantiza su supervivencia indefinida. Mila mira el edificio; si tiene el collar lo sostiene.
+\dialogo{Mila}{Cereza...}
+\dialogo{Mila}{Voy a volver por ti}
+La cámara se aleja, fundido y créditos. No hay conversación ni confirmación de la identidad de Yaku. Ambos finales están disponibles desde ambas rutas del piso 2. Se registra el resultado después de los créditos.
+\chapter{Interfaz de usuario}
+\section{Navegación y HUD}
+Menú principal, inicio de partida, configuración, ayuda, créditos, pausa, derrota y resultados. El HUD debe ser discreto y no ocultar pistas ni romper la atmósfera. El temporizador aparece al activarse la contención. No se muestra salud ni resistencia. El indicador de interacción aparece cerca de objetos utilizables. Las interfaces modales se cierran con Esc y mantienen las reglas temporales del capítulo 5.
+\section{Paneles interactivos}
+Inventario con objetos obtenidos y selección para usar o combinar; registro de pistas con entradas descubiertas; diálogo inferior con avance por Espacio; terminales con controles de selección, confirmación y retroalimentación de errores. Los monitores tienen navegación independiente; el circuito permite rotación de piezas; la sincronización electrónica muestra intervalo y marcador. La decisión final utiliza las opciones Huida y Sacrificio y confirmación doble. No mostrar secretos pendientes ni revelar la reserva crítica antes del acertijo 9. La puntuación se presenta tras créditos.
+\clearpage
+\section{Recursos visuales}
+\begin{center}\includegraphics[width=.90\textwidth,height=.38\textheight,keepaspectratio]{figuras/menu.jpg}\par\small Recurso visual del menú principal.\end{center}
+
+\chapter{Dirección artística}
+\section{Identidad visual}
+Suspense psicológico en escenarios industriales de investigación. Iluminación fría y tenue al inicio, emergencia roja tras la contención, contraste suficiente para reconocer elementos interactivos. Mila conserva la ropa casual descrita; Cereza es maltipoo blanca; Yaku utiliza una máscara de oso polar sencilla, de expresión seria y sin sonrisa. Esta expresión será consistente en la portada, el menú principal, el emblema del proyecto y las apariciones en monitores. Las imágenes maestras y los recursos se aprobaron durante el desarrollo. No se incluyen imágenes provisionales como arte final.
+\section{Recursos y consistencia}
+Sprites PNG transparentes, orientación base derecha, reflexión para izquierda cuando sea coherente. Escenarios JPG y variantes PNG. Escala, anclaje al suelo y dimensiones constantes entre fotogramas. Objetos: elixir, fotos, válvulas, módulo, batería, collar, llave, documentos, CRT, puertas, interruptores, paneles, señalizaciones y tuberías. Símbolos y conexiones se generan mediante algoritmos propios. Resolución lógica 1280 por 720; sprites de Mila dibujados a 256 por 320 píxeles.
+\chapter{Diseño sonoro}
+La versión definitiva incluye 22 archivos WAV locales. La música diferencia menú, tres pisos, transmisión, finales y créditos. Los efectos incluyen cuatro variantes de pisadas, pasos de Cereza, clic, recolección, puerta corrediza, elixir, acierto, error, alarma, ladrido y corte de señal. No hay doblaje. Los niveles iniciales de música y efectos son 55\% y 65\%, ajustables durante la sesión. La música baja al 40\% de su volumen configurado durante pausa, opciones, lectura y diálogo; durante la transmisión se sustituye por tensión en un canal reservado. El ladrido se activa durante el acercamiento y al resolver el circuito. El corte de señal se reproduce al finalizar la conversación. Si falla la inicialización del mezclador, el juego continúa sin audio.
+\section{Créditos y licencia}
+Los recursos sonoros son sintetizados salvo el ladrido real: Tiny Dog Bark, qubodup, CC0, convertido a WAV PCM. Fuente: \url{https://freesound.org/people/qubodup/sounds/813120/}. La licencia se consigna conforme al README del proyecto.
+\chapter{Diseño técnico}
+\section{Arquitectura y ejecución}
+Python 3 y Pygame 2.6.1. El punto de entrada es \texttt{main.py}, que instancia Game de \texttt{src/campaign.py}. Esta clase amplía la clase base de \texttt{src/game.py}. El bucle procesa eventos, actualiza el estado con delta de tiempo y dibuja la escena. Resolución lógica 1280 por 720, objetivo de 60 FPS.
+\begin{longtable}{p{.30\textwidth}p{.62\textwidth}}\toprule Archivo & Responsabilidad\\\midrule
+main.py & Entrada del programa.\\
+src/game.py & Bucle y reglas base del primer piso.\\
+src/campaign.py & Progresión, estados, acertijos, finales y resultados.\\
+src/player.py & Movimiento y animación de Mila.\\
+src/puzzles.py & Reglas del primer piso.\\
+src/graphics.py & Rasterización manual.\\
+src/presentation.py & Paneles interactivos.\\
+src/cinema.py & Escenas y retratos.\\
+src/art.py & Carga y dibujo de recursos.\\
+src/audio.py & Música y efectos.\\
+src/config.py & Constantes.\\
+niveles/ & Coordenadas de interacción por piso y compartimento.\\\bottomrule\end{longtable}
+\section{Álgebra vectorial y transformaciones}
+La posición se almacena en Vector2. El desplazamiento horizontal es $x'=x+d v\Delta t$, con $d\in\{-1,0,1\}$ y velocidades de 180 y 300 px/s. A 60 FPS son 3 y 5 px por fotograma, respectivamente. La cámara transforma $x_{pantalla}=x_{mundo}-x_{camara}$; se limita al intervalo del escenario. La interacción requiere $|x_{objeto}-x_{Mila}|\leq110$. El sprite se refleja horizontalmente al cambiar de dirección y se escala al dibujarse. El desplazamiento se restringe a los límites del escenario; la campaña no utiliza obstáculos físicos activos. 
+\section{Rasterización manual}
+Los algoritmos siguientes calculan coordenadas propias en graphics.py. Surface.fill escribe los píxeles o franjas resultantes; Pygame conserva otras responsabilidades de dibujo. Las funciones geométricas utilizan cachés LRU acotadas para reutilizar resultados.
+\subsection{Bresenham}
+Con $dx=|X-x|$, $dy=-|Y-y|$ y $e=dx+dy$, se evalúa $2e$ en cada iteración para avanzar en uno o ambos ejes. Se incluyen ambos extremos. Aplicación: conexiones del circuito. Funciones line\_pixels y line.
+\subsection{Circunferencia por punto medio}
+Se inicia en $(0,r)$ con decisión $d=1-r$. Se incrementa $x$; si $d<0$ se suma $2x+1$, de lo contrario se decrementa $y$ y se suma $2(x-y)+1$. La simetría de ocho octantes completa el contorno. Aplicación: símbolos, indicadores y nodos. Funciones circle\_pixels y circle.
+\subsection{Scanline}
+Para cada fila se evalúa $h=y+0.5$. La intersección de una arista no horizontal es $x=x_1+(h-y_1)(x_2-x_1)/(y_2-y_1)$. Se ordenan intersecciones y se rellenan pares consecutivos. Aplicación: celdas del circuito. Funciones scan\_spans y polygon.
+\subsection{Bézier cúbica}
+\[B(t)=(1-t)^3P_0+3(1-t)^2tP_1+3(1-t)t^2P_2+t^3P_3.\]
+Se evalúan 33 puntos (32 segmentos por defecto), se redondean coordenadas y se unen mediante Bresenham. Aplicación: marca de las notas personales. Funciones bezier\_points y bezier.
+\section{Validación del circuito y sincronización}
+Los puertos se representan como conjuntos de enteros. El giro horario usa $d'=(d+1)\bmod4$. BFS recorre vecinos con puerto recíproco $(d+2)\bmod4$ desde la entrada oeste de la primera pieza. La solución exige nueve piezas visitadas y salida este en las piezas 3 y 6. El tablero se mezcla por rotaciones y se evita iniciar resuelto. El marcador de sincronización usa $p=1-|\phi\bmod2-1|$; el acierto se comprueba por distancia al centro del intervalo.
+\section{Persistencia y pruebas}
+La puntuación final es $900+50s+\lfloor t\rfloor$, con $s\in\{0,1\}$ y $t$ segundos restantes. El archivo data/registros.json guarda fecha, final, puntos, tiempo\_restante y secretos. Los puntos de control son copias profundas del estado en memoria; no se guardan entre sesiones. Las opciones de volumen se mantienen durante la sesión.
+\begin{longtable}{p{.31\textwidth}p{.51\textwidth}p{.10\textwidth}}\toprule Prueba & Comprobación & Estado\\\midrule
+ test\_lines & Extremos, longitud y continuidad en varias direcciones & OK\\
+ test\_circle & Simetría y puntos cardinales & OK\\
+ test\_scanline & Franjas de un rectángulo & OK\\
+ test\_bezier & Extremos y punto medio & OK\\
+ test\_levels & Cantidad de puntos por piso y sala & OK\\
+ test\_floor\_one & Símbolos, elixir y fotografías & OK\\\bottomrule\end{longtable}
+Resultado de ejecución: 6 pruebas, 0 fallos. No son pruebas exhaustivas de todos los estados ni mediciones de rendimiento. La campaña y el sonido cuentan con pruebas de aceptación de la autora.
+\chapter{Integración y resultados}
+La experiencia final combina exploración lateral, nueve mecanismos interactivos, una cuenta regresiva y decisiones narrativas. La elección entre archivos y herramientas modifica la información disponible o la dificultad de sincronización, mientras que el desenlace depende de la decisión final y de los descubrimientos realizados.
+\section{Integración funcional}
+\begin{longtable}{p{.27\textwidth}p{.38\textwidth}p{.27\textwidth}}\toprule Componente & Resultado & Código fuente\\\midrule
+Geometría & Movimiento vectorial, cámara, reflexión y escalado & player.py, game.py, art.py\\
+Rasterización & Cuatro algoritmos propios integrados en los acertijos & graphics.py, presentation.py, campaign.py\\
+Interacción & Menús, inventario, pistas y controles & campaign.py, presentation.py\\
+Animación y tiempo & Estados, cinemáticas y sincronización & player.py, cinema.py, campaign.py\\
+Persistencia & Registro local de resultados & campaign.py, data/registros.json\\\bottomrule\end{longtable}
+\section{Coherencia del diseño}
+La dificultad surge de interpretar pistas y administrar el tiempo. Los recursos gráficos, la música y las señales sonoras refuerzan la progresión de la tensión. La puntuación reconoce la resolución de mecanismos, la exploración opcional y el tiempo restante, sin privilegiar moralmente ninguno de los dos finales.
+\chapter{Distribución y ejecución}
+\section{Estructura del proyecto}
+\begin{verbatim}
+Yaku_Polar/
+  main.py
+  README.md
+  requirements.txt
+  .gitignore
+  src/
+  niveles/ (piso1.py, piso2.py, piso3.py)
+  assets/ (imagenes, sprites, audio)
+  data/registros.json
+  tests/test_graphics.py
+\end{verbatim}
+\section{Instalación y comprobación}
+Desde la raíz del proyecto, con Python 3 y entorno gráfico:
+\begin{verbatim}
+python3 -m pip install -r requirements.txt
+python3 main.py
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q src niveles main.py
+\end{verbatim}
+En Linux puede utilizarse un entorno virtual si el sistema restringe la instalación global. El registro de resultados se actualiza al concluir la partida. Las pruebas unitarias permiten verificar de forma independiente los algoritmos gráficos y las reglas incluidas en el conjunto de pruebas.
+\chapter*{Referencias}\addcontentsline{toc}{chapter}{Referencias}
+Camila Mora Pineda. Yaku Polar, código fuente y README, versión 1.1.0, 2026.
+
+qubodup. Tiny Dog Bark. Freesound, CC0 (crédito según README).
+\end{document}
